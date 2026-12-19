@@ -2,8 +2,9 @@
 if(typeof Element!=="undefined"&&!Element.prototype.replaceChildren)Element.prototype.replaceChildren=function(){while(this.firstChild)this.removeChild(this.firstChild);for(const n of arguments)this.append(n)};
 const $=id=>document.getElementById(id), levels=AQUA_LEVELS, STORE="aquarius-v1";
 const SECTORS=["Пробуждение","Волны света","Бездна","Новая вселенная"];
+const DIFFS=AQUA_DIFFICULTIES, DIFF_ORDER=["easy","normal","hard"];
 const motion=window.matchMedia?window.matchMedia("(prefers-reduced-motion: reduce)"):{matches:false};
-let progress={completed:{},last:0,sound:false},index=0,state,selected=null,audio;
+let progress={completed:{},last:0,sound:false,difficulty:"normal"},index=0,state,selected=null,audio;
 let reduceMotion=motion.matches,clock=0,raf=0,winTimer=0,celebrateStart=0;
 let wasComplete=[],seenEdges=new Set(),bornEdges=new Map();
 function sectorOf(i){return i<0?-1:i<4?0:i<7?1:i<10?2:3}
@@ -18,9 +19,12 @@ function ensureLoop(){
  };
  raf=requestAnimationFrame(tick);
 }
-try{const p=JSON.parse(localStorage.getItem(STORE));if(p&&p.completed&&typeof p.completed==="object"){for(let i=0;i<levels.length;i++){if(Number.isInteger(p.completed[i])&&p.completed[i]>=1&&p.completed[i]<=3)progress.completed[i]=p.completed[i]}progress.last=Number.isInteger(p.last)?p.last:0;progress.sound=p.sound===true}}catch{}
+try{const p=JSON.parse(localStorage.getItem(STORE));if(p&&p.completed&&typeof p.completed==="object"){for(let i=0;i<levels.length;i++){if(Number.isInteger(p.completed[i])&&p.completed[i]>=1&&p.completed[i]<=3)progress.completed[i]=p.completed[i]}progress.last=Number.isInteger(p.last)?p.last:0;progress.sound=p.sound===true;if(DIFF_ORDER.includes(p.difficulty))progress.difficulty=p.difficulty}}catch{}
 function save(){try{localStorage.setItem(STORE,JSON.stringify(progress))}catch{}}
-function unlocked(i){return i===0||!!progress.completed[i-1]}
+function unlocked(i){return !!levels[i]}
+function diff(){return DIFFS[progress.difficulty]||DIFFS.normal}
+function hintsAllowed(){return progress.difficulty!=="hard"}
+function assistOn(){return progress.difficulty==="easy"}
 function node(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
 function tone(freq=400){if(!progress.sound)return;try{audio??=new(window.AudioContext||window.webkitAudioContext)();audio.resume().catch(()=>{});const t=audio.currentTime,o=audio.createOscillator(),g=audio.createGain();o.type="sine";o.frequency.setValueAtTime(freq,t);g.gain.setValueAtTime(.055,t);g.gain.exponentialRampToValueAtTime(.001,t+.25);o.connect(g);g.connect(audio.destination);o.start();o.stop(t+.26)}catch{}}
 function message(text,error=false){$("message").textContent=text;$("message").classList.toggle("error",error)}
@@ -37,7 +41,7 @@ function load(i){
  if(!levels[i]||!unlocked(i))return;
  const prev=state?index:-1;
  clearTimeout(winTimer);winTimer=0;
- index=i;state=AQUA.create(levels[i]);selected=null;wasComplete=[];seenEdges=new Set();bornEdges=new Map();celebrateStart=0;
+ index=i;state=AQUA.create(AQUA_PREPARE(levels[i],progress.difficulty));selected=null;wasComplete=[];seenEdges=new Set();bornEdges=new Map();celebrateStart=0;
  $("board").classList.remove("celebrate");
  progress.last=i;save();if($("win").open)closeDialog($("win"));
  $("nodes").replaceChildren();
@@ -46,7 +50,11 @@ function load(i){
  if(sectorOf(prev)!==sectorOf(i))openSector(i);
  render();
 }
-function rating(){const extra=Math.max(0,state.moves-state.level.solution.length);return state.hints===0&&extra===0?3:state.hints<=1&&extra<=4?2:1}
+function rating(){const extra=Math.max(0,state.moves-state.level.solution.length);if(progress.difficulty==="easy")return state.hints<=1&&extra<=2?3:state.hints<=3&&extra<=6?2:1;if(progress.difficulty==="hard")return state.hints===0&&extra===0?3:state.hints===0&&extra<=2?2:1;return state.hints===0&&extra===0?3:state.hints<=1&&extra<=4?2:1}
+function setDifficulty(id){if(!DIFFS[id]||id===progress.difficulty)return;progress.difficulty=id;save();load(index);message("Сложность: "+diff().name+". Уровень начат заново.")}
+function fillPickers(){
+ const sel=$("level-select");if(sel&&!sel.options.length)levels.forEach((l,i)=>{const o=document.createElement("option");o.value=String(i);o.textContent=String(i+1).padStart(2,"0")+" · "+l.name;sel.append(o)});
+}
 function choose(i){if(AQUA.won(state))return;if(selected===i){selected=null;message("Выбор отменён.");render();return}if(selected===null){selected=i;message("Выбрана звезда "+(i+1)+". Нажми на другую.");tone(390);render();return}const a=selected,r=AQUA.toggle(state,a,i);if(r.ok){selected=null;tone(r.removed?260:480);message(r.removed?"Нить удалена.":"Нить создана. Соединяй дальше.");render();checkWin()}else{message(r.error+" Выбери другую звезду.",true);render()}}
 function checkWin(){
  if(!AQUA.won(state))return;
@@ -110,22 +118,28 @@ function draw(){
 }
 function render(){
  const l=state.level,done=AQUA.won(state),need=l.solution.length;
- $("chapter").textContent=index<4?"СЕКТОР 01 · ПРОБУЖДЕНИЕ":index<7?"СЕКТОР 02 · ВОЛНЫ СВЕТА":index<10?"СЕКТОР 03 · БЕЗДНА":"СЕКТОР 04 · НОВАЯ ВСЕЛЕННАЯ";
+ $("chapter").textContent=(index<4?"СЕКТОР 01 · ПРОБУЖДЕНИЕ":index<7?"СЕКТОР 02 · ВОЛНЫ СВЕТА":index<10?"СЕКТОР 03 · БЕЗДНА":"СЕКТОР 04 · НОВАЯ ВСЕЛЕННАЯ")+" · "+diff().name.toUpperCase();
  $("title").textContent=l.name;$("number").textContent=String(index+1).padStart(2,"0");$("total").textContent="/ "+levels.length;
- $("task").textContent=l.range?"Сигнал ограничен: при выборе звезды круг показывает дальность. Соедини все звёзды в одну сеть."+ (l.holes.length?" Обходи чёрные дыры.":""):l.holes.length?"Обходи чёрные дыры. Нити не пересекаются. Восстанови все звёзды и свяжи их в одну сеть.":"Число на звезде показывает, сколько нитей ей ещё нужно. Все звёзды должны стать частью одной сети.";
+ $("task").textContent=(l.range?"Сигнал ограничен: при выборе звезды круг показывает дальность. Соедини все звёзды в одну сеть."+ (l.holes.length?" Обходи чёрные дыры.":""):l.holes.length?"Обходи чёрные дыры. Нити не пересекаются. Восстанови все звёзды и свяжи их в одну сеть.":"Число на звезде показывает, сколько нитей ей ещё нужно. Все звёзды должны стать частью одной сети.")+(assistOn()?" На лёгкой сложности подсвечиваются подходящие звёзды.":hintsAllowed()?"":" На сложной сложности подсказки выключены.");
  $("status").textContent=done?"Созвездие восстановлено":state.edges.size?"Передача энергии":"Ожидается первая нить";$("count").textContent=state.edges.size+" / "+need+" нитей";$("board").classList.toggle("finished",done);
- [...$("nodes").children].forEach((b,i)=>{const n=l.stars[i].need-AQUA.degree(state,i),complete=n===0;b.classList.toggle("complete",complete);b.classList.toggle("selected",selected===i);if(complete&&!wasComplete[i]&&!reduceMotion){b.classList.remove("awaken");void b.offsetWidth;b.classList.add("awaken")}if(!complete)b.classList.remove("awaken");wasComplete[i]=complete;b.textContent=n===0?"✓":n;b.setAttribute("aria-label","Звезда "+(i+1)+", осталось нитей: "+n);b.setAttribute("aria-pressed",selected===i);b.disabled=done});
+ [...$("nodes").children].forEach((b,i)=>{const n=l.stars[i].need-AQUA.degree(state,i),complete=n===0;b.classList.toggle("complete",complete);b.classList.toggle("selected",selected===i);const can=assistOn()&&selected!==null&&i!==selected&&(state.edges.has(AQUA.key(selected,i))||!AQUA.validate(state,selected,i));b.classList.toggle("can-link",can);if(complete&&!wasComplete[i]&&!reduceMotion){b.classList.remove("awaken");void b.offsetWidth;b.classList.add("awaken")}if(!complete)b.classList.remove("awaken");wasComplete[i]=complete;b.textContent=n===0?"✓":n;b.setAttribute("aria-label","Звезда "+(i+1)+", осталось нитей: "+n+(can?", можно соединить":""));b.setAttribute("aria-pressed",selected===i);b.disabled=done});
  const pct=Math.round(state.edges.size/need*100);$("percent").textContent=pct+"%";$("fill").style.width=pct+"%";document.querySelector(".progress-track").setAttribute("aria-valuenow",pct);
- $("cancel").disabled=selected===null;$("undo").disabled=!state.history.length||done;$("hint").disabled=done;$("moves").textContent=state.moves;$("hints").textContent=state.hints;$("rating").textContent="★".repeat(rating())+"☆".repeat(3-rating());$("sound").setAttribute("aria-pressed",progress.sound);$("sound").setAttribute("aria-label",progress.sound?"Выключить звук":"Включить звук");$("sound").querySelector("span").textContent=progress.sound?"Вкл.":"Звук";
+ $("cancel").disabled=selected===null;$("undo").disabled=!state.history.length||done;$("hint").disabled=done||!hintsAllowed();$("hint").title=hintsAllowed()?"":"На сложной сложности подсказки выключены";$("moves").textContent=state.moves;$("hints").textContent=state.hints;$("rating").textContent="★".repeat(rating())+"☆".repeat(3-rating());$("sound").setAttribute("aria-pressed",progress.sound);$("sound").setAttribute("aria-label",progress.sound?"Выключить звук":"Включить звук");$("sound").querySelector("span").textContent=progress.sound?"Вкл.":"Звук";
+ if($("level-select"))$("level-select").value=String(index);
+ if($("difficulty-note"))$("difficulty-note").textContent=progress.difficulty==="easy"?"Лёгкая: подсветка подходящих звёзд и чуть большая дальность сигнала.":progress.difficulty==="hard"?"Сложная: без подсказок, звёзды даются строже.":"Обычная: исходные правила созвездий.";
+ DIFF_ORDER.forEach(id=>{const b=$("diff-"+id);if(b){b.setAttribute("aria-pressed",progress.difficulty===id);b.classList.toggle("current",progress.difficulty===id)}});
  const completed=levels.filter((_,i)=>progress.completed[i]).length,totalStars=Object.values(progress.completed).reduce((s,v)=>s+v,0);$("completed").textContent=completed+" / "+levels.length;$("galaxy-fill").style.width=completed/levels.length*100+"%";$("all-stars").textContent=totalStars+" / "+levels.length*3+" ★";
- const grid=$("levels");grid.replaceChildren();levels.forEach((l,i)=>{const b=node("button",i===index?"current":"",String(i+1).padStart(2,"0"));b.disabled=!unlocked(i);b.setAttribute("aria-label","Уровень "+(i+1)+": "+l.name+(b.disabled?", закрыт":""));if(i===index)b.setAttribute("aria-current","step");b.append(node("small","",progress.completed[i]?"★".repeat(progress.completed[i]):b.disabled?"🔒":"·"));b.onclick=()=>load(i);grid.append(b)});
+ const grid=$("levels");grid.replaceChildren();SECTORS.forEach((name,s)=>{const group=node("div","sector-group");group.append(node("p","sector-label","Сектор 0"+(s+1)+" · "+name));const row=node("div","level-grid");levels.forEach((lv,i)=>{if(sectorOf(i)!==s)return;const b=node("button",i===index?"current":"",String(i+1).padStart(2,"0"));b.setAttribute("aria-label","Уровень "+(i+1)+": "+lv.name);if(i===index)b.setAttribute("aria-current","step");b.append(node("small","",progress.completed[i]?"★".repeat(progress.completed[i]):"·"));b.onclick=()=>load(i);row.append(b)});group.append(row);grid.append(group)});
  draw();
  if(!done&&state.edges.size===need)message("Все нити использованы, но сеть разорвана. Удали лишнюю связь и соедини части.",true)
 }
 $("cancel").onclick=()=>{selected=null;message("Выбор отменён.");render()};
 $("undo").onclick=()=>{if(AQUA.undo(state)){selected=null;message("Последний ход отменён.");render()}};
 $("restart").onclick=()=>load(index);
-$("hint").onclick=()=>{selected=null;const r=AQUA.hint(state);message(r.ok?(r.removed?"Подсказка: убрана лишняя нить.":"Подсказка: добавлена нужная нить."):r.error,!r.ok);render();checkWin()};
+$("hint").onclick=()=>{if(!hintsAllowed()){message("На сложной сложности подсказки выключены.",true);return}selected=null;const r=AQUA.hint(state);message(r.ok?(r.removed?"Подсказка: убрана лишняя нить.":"Подсказка: добавлена нужная нить."):r.error,!r.ok);render();checkWin()};
+fillPickers();
+if($("level-select"))$("level-select").onchange=()=>load(Number($("level-select").value));
+DIFF_ORDER.forEach(id=>{if($("diff-"+id))$("diff-"+id).onclick=()=>setDifficulty(id)});
 $("sound").onclick=()=>{progress.sound=!progress.sound;save();tone(480);render()};
 $("help").onclick=()=>openDialog($("rules"));document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>closeDialog($("rules")));
 $("again").onclick=()=>load(index);$("next").onclick=()=>{if(index<levels.length-1)load(index+1);else{closeDialog($("win"));$("levels").scrollIntoView({block:"nearest"})}};$("win").addEventListener("cancel",e=>e.preventDefault());
@@ -135,4 +149,4 @@ const onMotion=()=>{reduceMotion=!!motion.matches;if(reduceMotion){if(raf)cancel
 if(motion.addEventListener)motion.addEventListener("change",onMotion);else if(motion.addListener)motion.addListener(onMotion);
 document.addEventListener("visibilitychange",()=>{if(document.hidden){if(raf)cancelAnimationFrame(raf);raf=0}else ensureLoop()});
 $("sector-banner").addEventListener("animationend",e=>{if(e.animationName==="sector-in")e.currentTarget.classList.remove("is-on")});
-load(levels[progress.last]&&unlocked(progress.last)?progress.last:0);
+load(levels[progress.last]?progress.last:0);

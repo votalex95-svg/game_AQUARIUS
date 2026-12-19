@@ -20,5 +20,29 @@
     L("Зеркальные звёзды",[[140,90],[400,70],[660,90],[140,250],[400,250],[660,250],[140,410],[400,430],[660,410]],[[0,1],[1,2],[0,3],[2,5],[3,4],[4,5],[3,6],[5,8],[6,7],[7,8],[1,4],[4,7]],{range:290}),
     L("Рождение вселенной",[[400,65],[630,110],[710,275],[620,425],[400,435],[180,425],[90,275],[170,110],[280,245],[520,245]],[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,0],[7,8],[8,5],[8,0],[1,9],[9,3],[9,4]],{holes:[{x:400,y:250,r:65}],range:300})
   ];
-  root.AQUA_LEVELS=levels;if(typeof module!=="undefined")module.exports=levels;
+  const DIFFICULTIES={
+    easy:{id:"easy",name:"Лёгкая",rangeMul:1.25},
+    normal:{id:"normal",name:"Обычная",rangeMul:1},
+    hard:{id:"hard",name:"Сложная",rangeMul:1}
+  };
+  function prepareLevel(level,difficulty="normal"){
+    const mode=DIFFICULTIES[difficulty]||DIFFICULTIES.normal;
+    const prepared={
+      name:level.name,
+      stars:level.stars.map(s=>({x:s.x,y:s.y,need:s.need})),
+      solution:level.solution.map(e=>e.slice()),
+      holes:(level.holes||[]).map(h=>({x:h.x,y:h.y,r:h.r})),
+      difficulty:mode.id
+    };
+    if(level.range)prepared.range=Math.round(level.range*mode.rangeMul);
+    return prepared;
+  }
+  root.AQUA_LEVELS=levels;
+  root.AQUA_DIFFICULTIES=DIFFICULTIES;
+  root.AQUA_PREPARE=prepareLevel;
+  if(typeof module!=="undefined"){
+    module.exports=levels;
+    module.exports.DIFFICULTIES=DIFFICULTIES;
+    module.exports.prepareLevel=prepareLevel;
+  }
 })(globalThis);

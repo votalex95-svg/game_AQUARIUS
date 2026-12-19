@@ -17,6 +17,11 @@ ${css}
 <header><a href="#play" class="brand" aria-label="AQUARIUS"><span class="mark">♒</span><span>AQUARIUS<small>НИТИ ВСЕЛЕННОЙ</small></span></a><div class="head-actions"><button id="sound" aria-pressed="false" aria-label="Включить звук">♪ <span>Звук</span></button><button id="help">? <span>Правила</span></button></div></header>
 <main id="play">
 <div class="intro"><div><p class="eyebrow" id="chapter">СЕКТОР 01 · ПРОБУЖДЕНИЕ</p><h1 id="title">Первая искра</h1><p class="subtitle">Соедини звёзды. Верни свет вселенной.</p></div><div class="counter"><span>Уровень</span><strong id="number">01</strong><small id="total">/ 15</small></div></div>
+<section class="pick-panel" aria-label="Выбор уровня и сложности">
+<label class="pick-field">Уровень<select id="level-select" aria-label="Выбрать уровень"></select></label>
+<div class="pick-field"><span id="diff-label">Сложность</span><div class="difficulty" role="group" aria-labelledby="diff-label"><button type="button" id="diff-easy" aria-pressed="false">Лёгкая</button><button type="button" id="diff-normal" class="current" aria-pressed="true">Обычная</button><button type="button" id="diff-hard" aria-pressed="false">Сложная</button></div></div>
+<p class="quiet" id="difficulty-note">Обычная: исходные правила созвездий.</p>
+</section>
 <div class="layout">
 <section class="game">
 <div class="game-head"><span class="online"><i></i> <span id="status" role="status">Ожидается первая нить</span></span><span id="count" class="count">0 / 2 нити</span></div>
@@ -30,10 +35,10 @@ ${css}
 <section class="panel statistics"><h2>Твоя орбита</h2><div><span>Ходы</span><strong id="moves">0</strong></div><div><span>Подсказки</span><strong id="hints">0</strong></div><div><span>Звёзды за уровень</span><strong id="rating" class="gold">★★★</strong></div><p class="quiet">Для трёх звёзд пройди уровень без подсказок и лишних ходов. Таймера нет.</p></section>
 <section class="panel"><h2>Галактика</h2><div class="galaxy-art" aria-hidden="true"><div class="planet"><i></i></div><div class="orbit one"></div><div class="orbit two"></div></div><div class="galaxy-text"><span>Восстановлено</span><strong id="completed">0 / 15</strong></div><div class="mini-progress"><i id="galaxy-fill"></i></div></section>
 </aside></div>
-<section class="level-panel"><div class="level-head"><h2>Карта вселенной</h2><span id="all-stars">0 / 45 ★</span></div><div id="levels" class="level-grid"></div></section>
+<section class="level-panel"><div class="level-head"><h2>Карта вселенной</h2><span id="all-stars">0 / 45 ★</span></div><p class="quiet">Любой уровень можно открыть сразу. Сложность выбирается сверху.</p><div id="levels" class="level-map"></div></section>
 </main><footer>Игровые созвездия вымышлены · Офлайн-режим</footer>
 </div>
-<dialog id="rules"><button class="close" data-close aria-label="Закрыть">×</button><p class="eyebrow">ПРАВИЛА</p><h2>Управляй светом</h2><ol><li>Нажми на одну звезду, затем на другую, чтобы создать нить.</li><li>Цифра на звезде показывает оставшееся число нитей. Когда их достаточно, появится галочка.</li><li>Нити не пересекаются и не проходят через другие звёзды или чёрные дыры. В некоторых уровнях есть ограничение длины сигнала.</li><li>Чтобы убрать нить, снова выбери две соединённые звезды. Отменить последний ход можно отдельной кнопкой.</li><li>Когда все звёзды восстановлены и связаны в одну сеть, уровень завершён.</li></ol><button class="primary" data-close>Начать</button></dialog>
+<dialog id="rules"><button class="close" data-close aria-label="Закрыть">×</button><p class="eyebrow">ПРАВИЛА</p><h2>Управляй светом</h2><ol><li>Нажми на одну звезду, затем на другую, чтобы создать нить.</li><li>Цифра на звезде показывает оставшееся число нитей. Когда их достаточно, появится галочка.</li><li>Нити не пересекаются и не проходят через другие звёзды или чёрные дыры. В некоторых уровнях есть ограничение длины сигнала.</li><li>Чтобы убрать нить, снова выбери две соединённые звезды. Отменить последний ход можно отдельной кнопкой.</li><li>Когда все звёзды восстановлены и связаны в одну сеть, уровень завершён.</li><li>Уровень и сложность можно выбрать самостоятельно. На лёгкой сложности подсвечиваются подходящие звёзды. На сложной подсказки выключены.</li></ol><button class="primary" data-close>Начать</button></dialog>
 <dialog id="win"><p class="eyebrow">СОЗВЕЗДИЕ ВОССТАНОВЛЕНО</p><h2 id="win-title">Ты вернул свет!</h2><div id="win-stars" class="win-stars">★★★</div><p id="win-stats"></p><div class="game-actions"><button id="again">Ещё раз</button><button id="next" class="primary">Следующий уровень →</button></div></dialog>
 <script>window.globalThis=window.globalThis||window;</script>
 <script>
