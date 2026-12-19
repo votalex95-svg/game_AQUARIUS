@@ -25,7 +25,7 @@ ${css}
 <div class="layout">
 <section class="game">
 <div class="game-head"><span class="online"><i></i> <span id="status" role="status">Ожидается первая нить</span></span><span id="count" class="count">0 / 2 нити</span></div>
-<div id="board" class="board" role="group" aria-label="Звёздное поле"><canvas id="space" aria-hidden="true"></canvas><div id="nodes"></div><div id="sector-banner" class="sector-banner" aria-hidden="true"><p class="eyebrow" id="sector-kicker"></p><strong id="sector-title"></strong></div></div>
+<div id="board" class="board" role="group" aria-label="Звёздное поле"><div class="board-sizer" aria-hidden="true"></div><canvas id="space" aria-hidden="true"></canvas><div id="nodes"></div><div id="sector-banner" class="sector-banner" aria-hidden="true"><p class="eyebrow" id="sector-kicker"></p><strong id="sector-title"></strong></div></div>
 <div class="connection"><span id="message" role="status" aria-live="polite">Выбери любую звезду, затем вторую.</span><button id="cancel" class="small" disabled>Отменить выбор</button></div>
 <div class="progress"><div><span>Энергия созвездия</span><strong id="percent">0%</strong></div><div class="progress-track" role="progressbar" aria-label="Энергия созвездия" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="fill"></i></div></div>
 <div class="game-actions"><button class="primary" id="hint">✧ Подсказка</button><button id="undo">↶ Отменить ход</button><button id="restart">⟲ Заново</button></div>

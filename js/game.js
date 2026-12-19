@@ -30,18 +30,24 @@ function tone(freq=400){if(!progress.sound)return;try{audio??=new(window.AudioCo
 function message(text,error=false){$("message").textContent=text;$("message").classList.toggle("error",error)}
 function openDialog(d){try{if(typeof d.showModal==="function"){if(!d.open)d.showModal();return}}catch{}d.setAttribute("open","")}
 function closeDialog(d){try{if(typeof d.close==="function"){d.close();return}}catch{}d.removeAttribute("open")}
+function fitBoard(){
+ const board=$("board"),w=board.clientWidth;
+ if(w)board.style.height=Math.round(w*500/800)+"px";
+}
 function openSector(i){
  if(reduceMotion)return;
  const el=$("sector-banner"),n=sectorOf(i);
  $("sector-kicker").textContent="СЕКТОР 0"+(n+1);
  $("sector-title").textContent=SECTORS[n];
  el.classList.remove("is-on");void el.offsetWidth;el.classList.add("is-on");
+ clearTimeout(openSector.timer);openSector.timer=setTimeout(()=>el.classList.remove("is-on"),2000);
 }
 function load(i){
  if(!levels[i]||!unlocked(i))return;
  const prev=state?index:-1;
  clearTimeout(winTimer);winTimer=0;
  index=i;state=AQUA.create(AQUA_PREPARE(levels[i],progress.difficulty));selected=null;wasComplete=[];seenEdges=new Set();bornEdges=new Map();celebrateStart=0;
+ fitBoard();
  $("board").classList.remove("celebrate");
  progress.last=i;save();if($("win").open)closeDialog($("win"));
  $("nodes").replaceChildren();
@@ -100,9 +106,13 @@ function drawBurst(c){
  const glow=c.createRadialGradient(cx,cy,0,cx,cy,radius);glow.addColorStop(0,`rgba(236,255,252,${alpha*.85})`);glow.addColorStop(1,"rgba(236,255,252,0)");
  c.fillStyle=glow;c.beginPath();c.arc(cx,cy,radius,0,Math.PI*2);c.fill();c.restore();
 }
+let drawTries=0;
 function draw(){
- if(!state)return;const canvas=$("space"),rect=canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);if(!rect.width||!rect.height)return;
- const w=Math.round(rect.width*dpr),h=Math.round(rect.height*dpr);if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}const c=canvas.getContext("2d");c.setTransform(canvas.width/800,0,0,canvas.height/500,0,0);
+ if(!state)return;fitBoard();
+ const canvas=$("space"),board=$("board"),rect=board.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);
+ if(!rect.width||!rect.height){if(drawTries<40){drawTries++;requestAnimationFrame(draw)}return}
+ drawTries=0;
+ const w=Math.round(rect.width*dpr),h=Math.round(rect.height*dpr);if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}const c=canvas.getContext("2d");if(!c)return;c.setTransform(canvas.width/800,0,0,canvas.height/500,0,0);
  c.fillStyle="#080b20";c.fillRect(0,0,800,500);
  const nebula=(x,y,r,a,b)=>{const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,a);g.addColorStop(.45,b);g.addColorStop(1,"rgba(8,11,32,0)");c.fillStyle=g;c.fillRect(0,0,800,500)};
  nebula(140,90,410,"#51417f9c","#302a5a65");nebula(660,420,450,"#285d7399","#1a3b5c65");nebula(600,70,260,"#482b6b85","#2e254c45");
@@ -144,7 +154,8 @@ $("sound").onclick=()=>{progress.sound=!progress.sound;save();tone(480);render()
 $("help").onclick=()=>openDialog($("rules"));document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>closeDialog($("rules")));
 $("again").onclick=()=>load(index);$("next").onclick=()=>{if(index<levels.length-1)load(index+1);else{closeDialog($("win"));$("levels").scrollIntoView({block:"nearest"})}};$("win").addEventListener("cancel",e=>e.preventDefault());
 document.addEventListener("keydown",e=>{if($("rules").open||$("win").open)return;if(e.code==="Escape"&&selected!==null){selected=null;message("Выбор отменён.");render()}if((e.ctrlKey||e.metaKey)&&e.code==="KeyZ"&&!AQUA.won(state)){e.preventDefault();$("undo").click()}});
-window.addEventListener("resize",draw);if(typeof ResizeObserver!=="undefined")new ResizeObserver(draw).observe($("board"));
+window.addEventListener("resize",()=>{fitBoard();draw()});window.addEventListener("orientationchange",()=>{fitBoard();draw()});if(typeof ResizeObserver!=="undefined")new ResizeObserver(()=>{fitBoard();draw()}).observe($("board"));
+fitBoard();
 const onMotion=()=>{reduceMotion=!!motion.matches;if(reduceMotion){if(raf)cancelAnimationFrame(raf);raf=0;$("sector-banner").classList.remove("is-on")}else ensureLoop();draw()};
 if(motion.addEventListener)motion.addEventListener("change",onMotion);else if(motion.addListener)motion.addListener(onMotion);
 document.addEventListener("visibilitychange",()=>{if(document.hidden){if(raf)cancelAnimationFrame(raf);raf=0}else ensureLoop()});
