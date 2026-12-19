@@ -1,0 +1,253 @@
+<!doctype html><html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070b1c"><title>AQUARIUS — Нити вселенной</title>
+<style>
+:root{color-scheme:dark;--ink:#f4f3ff;--muted:#aaaecb;--cyan:#7ceee7;--purple:#b4a1fb;--gold:#ffdb8a;--line:#313655;--bg:#080b1c;font-family:Inter,Segoe UI,Arial,sans-serif}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 12% 1%,#232044 0,transparent 38%),radial-gradient(ellipse at 100% 30%,#142a43 0,transparent 52%),var(--bg);color:var(--ink);min-height:100vh}button{font:inherit;color:inherit;border:1px solid #384060;background:#202641;border-radius:10px;padding:11px 14px;cursor:pointer;transition:background .2s,transform .2s;border-color:#384060;touch-action:manipulation}button:hover:not(:disabled){background:#303b5c;transform:translateY(-1px)}button:disabled{cursor:not-allowed;opacity:.4}button:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:3px}button.primary{background:linear-gradient(110deg,#80f4e2,#b2a5fc);border-color:#a5d8ed;color:#101930;font-weight:800}button.primary:hover:not(:disabled){background:#c4fdf4}a{color:inherit;text-decoration:none}.app{max-width:1200px;margin:auto;padding:0 30px}header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:23px 0}.brand{display:flex;align-items:center;gap:12px;font-weight:850;letter-spacing:4px;font-size:24px}.mark{display:grid;place-items:center;width:44px;height:44px;font-size:32px;letter-spacing:0;border:1px solid #85b1dc;border-radius:50%;background:#292e50;color:#d8c9ff;box-shadow:0 0 24px #9075e933}.brand small{display:block;font-size:10px;letter-spacing:2px;color:var(--muted);margin-top:4px}.head-actions{display:flex;gap:8px}.head-actions button{font-size:13px}.intro{display:flex;justify-content:space-between;align-items:end;gap:14px;margin:30px 0 22px}.eyebrow{font-size:11px;font-weight:800;letter-spacing:1.9px;color:var(--cyan);margin:0 0 9px}h1{font-size:clamp(27px,4vw,45px);letter-spacing:-1.4px;line-height:1.1;margin:0}.subtitle{font-size:14px;color:var(--muted);margin:10px 0 0}.counter{text-align:right;white-space:nowrap}.counter span{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}.counter strong{font-size:27px}.counter small{color:var(--muted);font-size:15px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:16px;align-items:start}.game,.panel,.level-panel{border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#1a1b36,#11172c);box-shadow:0 15px 35px #0003}.game{padding:17px;min-width:0}.game-head,.level-head,.progress>div:first-child{display:flex;justify-content:space-between;align-items:center;gap:10px}.game-head{font-size:12px;margin-bottom:14px;color:var(--muted)}.online{display:flex;align-items:center;gap:8px}.online i{width:7px;height:7px;background:var(--cyan);border-radius:50%;box-shadow:0 0 10px var(--cyan);flex-shrink:0}.count{white-space:nowrap;color:var(--cyan);font-weight:700}.board{position:relative;overflow:hidden;aspect-ratio:8/5;background:#0a0d21;border:1px solid #3e4569;border-radius:13px;isolation:isolate}.board canvas,#nodes{position:absolute;inset:0;width:100%;height:100%}.board canvas{pointer-events:none}.star{position:absolute;display:grid;place-items:center;width:clamp(31px,5vw,44px);height:clamp(31px,5vw,44px);transform:translate(-50%,-50%);border-radius:50%;border:1px solid #c2b7ff;background:radial-gradient(circle at 35% 30%,#685ea3,#34315d 65%,#292841);box-shadow:0 0 16px #af99fd65,inset 0 0 10px #aa91ff3d;color:#fff;font-size:16px;font-weight:850;padding:0;z-index:2}.star:hover:not(:disabled){transform:translate(-50%,-50%) scale(1.08);background:#6459a3}.star.selected{border:2px solid #fff;box-shadow:0 0 0 5px #88cfff36,0 0 29px #9ed7ec;animation:pulse 1.6s ease-in-out infinite}.star.complete{border-color:#9cf7e6;color:#e7fffb;background:radial-gradient(circle at 35% 30%,#407d82,#22525a 70%);box-shadow:0 0 18px #78f4e05c}.star.selected.complete{border-color:#fff}.star:focus-visible{outline-offset:5px}.star:disabled{opacity:1}.board.finished .star{box-shadow:0 0 23px #a0fff6}.connection{min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;color:#c6cce6;padding:9px 0}.connection .small{font-size:11px;padding:7px 9px;white-space:nowrap}.connection .error{color:#ffd1ad}.progress>div:first-child{font-size:12px;color:var(--muted);margin-bottom:8px}.progress strong{color:var(--cyan)}.progress-track,.mini-progress{background:#2a2f49;height:7px;border-radius:10px;overflow:hidden}.progress-track i,.mini-progress i{display:block;width:0;height:100%;background:linear-gradient(90deg,#a68cfb,#77f1df);border-radius:10px;transition:width .3s}.game-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:17px}.game-actions button{flex:1;white-space:nowrap;font-size:13px}aside{display:grid;gap:12px}.panel{padding:16px 17px}.panel h2,.level-head h2{font-size:17px;margin:0 0 10px}.panel p{font-size:13px;color:#bdc3e0;line-height:1.5;margin:8px 0 12px}.rule{display:flex;align-items:center;gap:9px;font-size:12px;color:var(--muted);margin:9px 0}.sample{width:24px;height:24px;display:grid;place-items:center;border-radius:50%;background:#464175;border:1px solid #b0a0ef;color:#fff;flex-shrink:0;font-size:12px;font-weight:700}.sample.complete{background:#22545a;color:#a0ffee;border-color:#7ee8d7}.sample.hole{background:radial-gradient(circle,#090b16 20%,#090b16 30%,#865dc5 75%,#bfa6ff);border:0}.statistics>div:not(.quiet),.galaxy-text{display:flex;justify-content:space-between;align-items:center;gap:5px;font-size:13px;color:var(--muted);margin-top:10px}.statistics strong,.galaxy-text strong{color:var(--ink)}.statistics strong.gold{color:var(--gold);letter-spacing:2px}.panel p.quiet{font-size:11px;margin-bottom:0;color:var(--muted)}.galaxy-art{height:92px;position:relative;background:radial-gradient(ellipse,#38366c77,transparent 70%);overflow:hidden}.planet{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 30% 18%,#d5d3ff,#7273b8 25%,#3e3d79 55%,#202745 80%);box-shadow:0 0 22px #8978da88;border:1px solid #8796d9}.planet i{position:absolute;inset:19px -23px;border:2px solid #bca9eeaa;border-radius:50%;transform:rotate(-20deg)}.orbit{position:absolute;inset:12px 33px;border:1px solid #8b91c447;border-radius:50%;transform:rotate(-15deg)}.orbit.two{inset:4px 6px;transform:rotate(18deg)}.galaxy-text{margin:7px 0}.mini-progress{height:5px}.level-panel{margin-top:16px;padding:17px}.level-head h2{margin:0}.level-head span{color:var(--gold);font-size:13px}.level-grid{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:6px;margin-top:13px}.level-grid button{display:flex;flex-direction:column;align-items:center;padding:9px 0;gap:4px;font-weight:700;font-size:13px;min-height:50px}.level-grid button small{font-size:9px;letter-spacing:.4px;color:var(--gold)}.level-grid button.current{background:#304d60;border-color:var(--cyan);color:var(--cyan)}footer{text-align:center;font-size:11px;color:var(--muted);padding:23px 0}dialog{color:var(--ink);background:#20243e;border:1px solid #596287;border-radius:18px;max-width:min(490px,calc(100% - 30px));padding:25px;box-shadow:0 20px 90px #0009}dialog::backdrop{background:#040611cc;backdrop-filter:blur(4px)}dialog h2{font-size:26px;margin:10px 0}dialog li{font-size:14px;color:#d0d4e9;line-height:1.6;margin:8px 0}dialog ol{padding-left:20px}dialog .close{position:absolute;top:10px;right:10px;padding:5px 10px}dialog p{color:var(--muted)}dialog .eyebrow{color:var(--cyan)}.win-stars{font-size:43px;letter-spacing:9px;text-align:center;color:var(--gold);text-shadow:0 0 20px #ffde7c55}@keyframes pulse{50%{box-shadow:0 0 0 8px #88cfff22,0 0 25px #9ed7ec}}@media(max-width:800px){.app{padding:0 13px}header{padding:16px 0}.brand{font-size:19px;gap:8px;letter-spacing:2px}.brand .mark{width:37px;height:37px;font-size:26px}.brand small{font-size:8px;letter-spacing:1.3px}.head-actions button{padding:9px;min-width:36px}.head-actions button span{display:none}.intro{margin:22px 0 17px}.layout{grid-template-columns:1fr}.game{padding:11px}.connection{font-size:11px}.game-actions button{font-size:12px;padding:10px 8px}.level-grid{grid-template-columns:repeat(8,minmax(0,1fr))}aside{grid-template-columns:1fr 1fr}aside .panel:first-child{grid-column:1/-1}.panel{padding:12px}.panel h2{font-size:15px}}@media(max-width:370px){.game-actions{gap:5px}.game-actions button{font-size:11px}.level-grid{grid-template-columns:repeat(5,1fr)}.connection .small{white-space:normal}.brand{font-size:17px}.subtitle{font-size:12px}.star{width:29px;height:29px;font-size:13px}}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.sector-banner{position:absolute;inset:0;z-index:4;display:none;place-items:center;align-content:center;text-align:center;padding:16px;pointer-events:none;background:radial-gradient(circle at 50% 45%,rgba(18,24,58,.78),rgba(6,8,20,.82))}
+.sector-banner.is-on{display:grid;animation:sector-in 1.85s ease forwards}
+.sector-banner .eyebrow{margin:0 0 6px}
+.sector-banner strong{font-size:clamp(22px,4vw,34px);letter-spacing:.3px;color:#f4fffd;text-shadow:0 0 18px #8ef6ea88}
+.star.complete:not(.selected){animation:star-breathe 3.1s ease-in-out infinite}
+.star.awaken:not(.selected){animation:awaken .85s ease-out}
+.board.finished{box-shadow:inset 0 0 28px #7ceee733,0 0 0 1px #9dfff055}
+.board.celebrate::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:radial-gradient(circle at 50% 46%,rgba(236,255,252,.62),rgba(150,196,255,.16) 36%,transparent 70%);animation:bloom 1.45s ease-out forwards}
+.win-stars{animation:win-glow 1.5s ease-in-out infinite}
+@keyframes sector-in{0%{opacity:0}12%{opacity:1}68%{opacity:1}100%{opacity:0}}
+@keyframes star-breathe{0%,100%{box-shadow:0 0 12px #78f4e055}50%{box-shadow:0 0 24px #d8fff8cc,0 0 8px #9dfff0}}
+@keyframes awaken{0%{transform:translate(-50%,-50%) scale(.9);box-shadow:0 0 0 0 #d8fff600}40%{transform:translate(-50%,-50%) scale(1.14);box-shadow:0 0 30px 8px #e7fff8cc}100%{transform:translate(-50%,-50%) scale(1);box-shadow:0 0 18px #78f4e05c}}
+@keyframes bloom{0%{opacity:0}20%{opacity:1}100%{opacity:0}}
+@keyframes win-glow{50%{text-shadow:0 0 22px #ffe9a4,0 0 8px #fff6}}
+html{-webkit-text-size-adjust:100%}
+body{min-height:100dvh;overflow-x:clip}
+.app{padding-left:max(30px,env(safe-area-inset-left));padding-right:max(30px,env(safe-area-inset-right));padding-bottom:env(safe-area-inset-bottom)}
+dialog[open]{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);margin:0;z-index:30;width:min(490px,calc(100vw - 24px));max-height:min(640px,calc(100dvh - 24px));overflow:auto}
+@media(max-width:800px){.app{padding-left:max(13px,env(safe-area-inset-left));padding-right:max(13px,env(safe-area-inset-right))}}
+</style>
+</head><body>
+<div class="app">
+<header><a href="#play" class="brand" aria-label="AQUARIUS"><span class="mark">♒</span><span>AQUARIUS<small>НИТИ ВСЕЛЕННОЙ</small></span></a><div class="head-actions"><button id="sound" aria-pressed="false" aria-label="Включить звук">♪ <span>Звук</span></button><button id="help">? <span>Правила</span></button></div></header>
+<main id="play">
+<div class="intro"><div><p class="eyebrow" id="chapter">СЕКТОР 01 · ПРОБУЖДЕНИЕ</p><h1 id="title">Первая искра</h1><p class="subtitle">Соедини звёзды. Верни свет вселенной.</p></div><div class="counter"><span>Уровень</span><strong id="number">01</strong><small id="total">/ 15</small></div></div>
+<div class="layout">
+<section class="game">
+<div class="game-head"><span class="online"><i></i> <span id="status" role="status">Ожидается первая нить</span></span><span id="count" class="count">0 / 2 нити</span></div>
+<div id="board" class="board" role="group" aria-label="Звёздное поле"><canvas id="space" aria-hidden="true"></canvas><div id="nodes"></div><div id="sector-banner" class="sector-banner" aria-hidden="true"><p class="eyebrow" id="sector-kicker"></p><strong id="sector-title"></strong></div></div>
+<div class="connection"><span id="message" role="status" aria-live="polite">Выбери любую звезду, затем вторую.</span><button id="cancel" class="small" disabled>Отменить выбор</button></div>
+<div class="progress"><div><span>Энергия созвездия</span><strong id="percent">0%</strong></div><div class="progress-track" role="progressbar" aria-label="Энергия созвездия" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="fill"></i></div></div>
+<div class="game-actions"><button class="primary" id="hint">✧ Подсказка</button><button id="undo">↶ Отменить ход</button><button id="restart">⟲ Заново</button></div>
+</section>
+<aside>
+<section class="panel"><p class="eyebrow">ЦЕЛЬ</p><h2>Восстанови созвездие</h2><p id="task">Число на звезде показывает, сколько нитей ей ещё нужно. Все звёзды должны стать частью одной сети.</p><div class="rule"><span class="sample">2</span><span>Нужны ещё две нити</span></div><div class="rule"><span class="sample complete">✓</span><span>Звезда восстановлена</span></div><div class="rule"><span class="sample hole"></span><span>Чёрная дыра — обходи её</span></div></section>
+<section class="panel statistics"><h2>Твоя орбита</h2><div><span>Ходы</span><strong id="moves">0</strong></div><div><span>Подсказки</span><strong id="hints">0</strong></div><div><span>Звёзды за уровень</span><strong id="rating" class="gold">★★★</strong></div><p class="quiet">Для трёх звёзд пройди уровень без подсказок и лишних ходов. Таймера нет.</p></section>
+<section class="panel"><h2>Галактика</h2><div class="galaxy-art" aria-hidden="true"><div class="planet"><i></i></div><div class="orbit one"></div><div class="orbit two"></div></div><div class="galaxy-text"><span>Восстановлено</span><strong id="completed">0 / 15</strong></div><div class="mini-progress"><i id="galaxy-fill"></i></div></section>
+</aside></div>
+<section class="level-panel"><div class="level-head"><h2>Карта вселенной</h2><span id="all-stars">0 / 45 ★</span></div><div id="levels" class="level-grid"></div></section>
+</main><footer>Игровые созвездия вымышлены · Офлайн-режим</footer>
+</div>
+<dialog id="rules"><button class="close" data-close aria-label="Закрыть">×</button><p class="eyebrow">ПРАВИЛА</p><h2>Управляй светом</h2><ol><li>Нажми на одну звезду, затем на другую, чтобы создать нить.</li><li>Цифра на звезде показывает оставшееся число нитей. Когда их достаточно, появится галочка.</li><li>Нити не пересекаются и не проходят через другие звёзды или чёрные дыры. В некоторых уровнях есть ограничение длины сигнала.</li><li>Чтобы убрать нить, снова выбери две соединённые звезды. Отменить последний ход можно отдельной кнопкой.</li><li>Когда все звёзды восстановлены и связаны в одну сеть, уровень завершён.</li></ol><button class="primary" data-close>Начать</button></dialog>
+<dialog id="win"><p class="eyebrow">СОЗВЕЗДИЕ ВОССТАНОВЛЕНО</p><h2 id="win-title">Ты вернул свет!</h2><div id="win-stars" class="win-stars">★★★</div><p id="win-stats"></p><div class="game-actions"><button id="again">Ещё раз</button><button id="next" class="primary">Следующий уровень →</button></div></dialog>
+<script>window.globalThis=window.globalThis||window;</script>
+<script>
+(function(root){
+  // Coordinates on a virtual 800 × 500 board. Each solution is a planar connected graph.
+  const L=(name,stars,solution,extra={})=>({
+    name,stars:stars.map(([x,y],i)=>({x,y,need:solution.filter(e=>e.includes(i)).length})),solution,holes:[],...extra
+  });
+  const levels=[
+    L("Первая искра",[[180,260],[410,130],[620,300]],[[0,1],[1,2]]),
+    L("Осколки света",[[160,140],[610,130],[630,350],[180,360]],[[0,1],[1,2],[2,3]]),
+    L("Сердце туманности",[[400,100],[160,340],[640,340],[400,275]],[[0,3],[1,3],[2,3]]),
+    L("Крылья",[[120,170],[260,345],[400,230],[540,345],[680,170]],[[0,1],[1,2],[2,3],[3,4],[0,2],[2,4]]),
+    L("Коронный свет",[[400,65],[145,170],[210,390],[590,390],[655,170]],[[0,1],[1,2],[2,3],[3,4],[4,0]]),
+    L("Небесный мост",[[100,140],[290,110],[510,110],[700,150],[215,390],[590,390]],[[0,1],[1,2],[2,3],[0,4],[4,5],[5,3],[1,4],[2,5]]),
+    L("Волна Водолея",[[110,130],[285,105],[465,170],[680,100],[130,350],[320,395],[500,330],[690,390]],[[0,1],[1,2],[2,3],[4,5],[5,6],[6,7],[0,4],[1,5],[2,6],[3,7]]),
+    L("Чёрная бездна",[[150,110],[650,110],[650,390],[150,390]],[[0,1],[1,2],[2,3],[3,0]],{holes:[{x:400,y:250,r:83}]}),
+    L("Запретный путь",[[120,100],[410,95],[680,100],[690,390],[410,405],[120,390]],[[0,1],[1,2],[2,3],[3,4],[4,5],[5,0]],{holes:[{x:260,y:250,r:66},{x:550,y:250,r:66}]}),
+    L("Орбита",[[400,60],[620,125],[685,300],[530,418],[260,418],[115,300],[180,125]],[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,0]],{holes:[{x:400,y:250,r:120}]}),
+    L("Слабый сигнал",[[100,130],[270,95],[445,130],[620,110],[690,310],[495,385],[300,350],[120,385]],[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7]],{range:260}),
+    L("Водоворот",[[400,60],[650,125],[690,330],[460,430],[220,410],[100,240],[200,90],[400,250]],[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,0],[0,7],[2,7],[4,7]],{range:330}),
+    L("Потерянная галактика",[[100,105],[300,80],[500,95],[700,110],[120,250],[290,250],[520,250],[680,250],[100,410],[300,420],[500,405],[700,420]],[[0,1],[1,2],[2,3],[0,4],[3,7],[4,8],[7,11],[8,9],[9,10],[10,11],[4,5],[5,1],[6,2],[6,7],[5,9],[6,10]],{holes:[{x:405,y:250,r:48}],range:270}),
+    L("Зеркальные звёзды",[[140,90],[400,70],[660,90],[140,250],[400,250],[660,250],[140,410],[400,430],[660,410]],[[0,1],[1,2],[0,3],[2,5],[3,4],[4,5],[3,6],[5,8],[6,7],[7,8],[1,4],[4,7]],{range:290}),
+    L("Рождение вселенной",[[400,65],[630,110],[710,275],[620,425],[400,435],[180,425],[90,275],[170,110],[280,245],[520,245]],[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,0],[7,8],[8,5],[8,0],[1,9],[9,3],[9,4]],{holes:[{x:400,y:250,r:65}],range:300})
+  ];
+  root.AQUA_LEVELS=levels;if(typeof module!=="undefined")module.exports=levels;
+})(globalThis);
+</script>
+<script>
+(function(root){
+"use strict";
+const key=(a,b)=>a<b?a+":"+b:b+":"+a, eps=1e-6;
+const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+function segmentDistance(p,a,b){const dx=b.x-a.x,dy=b.y-a.y,d=dx*dx+dy*dy;const t=d?Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.y-a.y)*dy)/d)):0;return Math.hypot(p.x-a.x-t*dx,p.y-a.y-t*dy)}
+const cross=(a,b,c)=>(b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x);
+function intersects(a,b,c,d){const s=cross(a,b,c),t=cross(a,b,d),u=cross(c,d,a),v=cross(c,d,b);if(s*t<0&&u*v<0)return true;return Math.abs(s)<eps&&segmentDistance(c,a,b)<eps||Math.abs(t)<eps&&segmentDistance(d,a,b)<eps||Math.abs(u)<eps&&segmentDistance(a,c,d)<eps||Math.abs(v)<eps&&segmentDistance(b,c,d)<eps}
+function create(level){return {level,edges:new Map(),history:[],moves:0,hints:0}}
+function degree(s,i){let n=0;for(const e of s.edges.values())if(e.includes(i))n++;return n}
+function validate(s,a,b){
+ const {stars,holes,range}=s.level;
+ if(!Number.isInteger(a)||!Number.isInteger(b)||a===b||!stars[a]||!stars[b])return "Выбери две разные звезды.";
+ if(degree(s,a)>=stars[a].need||degree(s,b)>=stars[b].need)return "У одной из звёзд уже достаточно нитей.";
+ if(range&&dist(stars[a],stars[b])>range)return "Слишком далеко для этого сигнала.";
+ if(holes.some(h=>segmentDistance(h,stars[a],stars[b])<=h.r+5))return "Нить не может пройти через чёрную дыру.";
+ if(stars.some((p,i)=>i!==a&&i!==b&&segmentDistance(p,stars[a],stars[b])<12))return "Нить не может пройти через другую звезду.";
+ for(const [c,d] of s.edges.values())if(![c,d].includes(a)&&![c,d].includes(b)&&intersects(stars[a],stars[b],stars[c],stars[d]))return "Нити не должны пересекаться.";
+ return "";
+}
+function connected(s){const seen=new Set([0]);let changed=true;while(changed){changed=false;for(const [a,b] of s.edges.values())if(seen.has(a)!==seen.has(b)){seen.add(a);seen.add(b);changed=true}}return seen.size===s.level.stars.length}
+function won(s){return s.level.stars.every((p,i)=>degree(s,i)===p.need)&&connected(s)}
+function toggle(s,a,b){const k=key(a,b);if(s.edges.has(k)){const edge=s.edges.get(k);s.edges.delete(k);s.history.push({edge,added:false});s.moves++;return {ok:true,removed:true}}
+ const error=validate(s,a,b);if(error)return {ok:false,error};
+ s.edges.set(k,[a,b]);s.history.push({edge:[a,b],added:true});s.moves++;return {ok:true,removed:false}
+}
+function undo(s){const h=s.history.pop();if(!h)return false;const k=key(...h.edge);if(h.added)s.edges.delete(k);else s.edges.set(k,h.edge);s.moves++;return true}
+function hint(s){
+ const targets=new Set(s.level.solution.map(e=>key(...e)));
+ for(const [k,e] of s.edges)if(!targets.has(k)){s.hints++;return {...toggle(s,...e),edge:e}}
+ for(const e of s.level.solution)if(!s.edges.has(key(...e))){s.hints++;return {...toggle(s,...e),edge:e}}
+ return {ok:false,error:"Все нити на месте."};
+}
+const api={key,create,degree,validate,toggle,undo,hint,won,connected,segmentDistance,intersects};
+root.AQUA=api;if(typeof module!=="undefined")module.exports=api;
+})(globalThis);
+</script>
+<script>
+"use strict";
+if(typeof Element!=="undefined"&&!Element.prototype.replaceChildren)Element.prototype.replaceChildren=function(){while(this.firstChild)this.removeChild(this.firstChild);for(const n of arguments)this.append(n)};
+const $=id=>document.getElementById(id), levels=AQUA_LEVELS, STORE="aquarius-v1";
+const SECTORS=["Пробуждение","Волны света","Бездна","Новая вселенная"];
+const motion=window.matchMedia?window.matchMedia("(prefers-reduced-motion: reduce)"):{matches:false};
+let progress={completed:{},last:0,sound:false},index=0,state,selected=null,audio;
+let reduceMotion=motion.matches,clock=0,raf=0,winTimer=0,celebrateStart=0;
+let wasComplete=[],seenEdges=new Set(),bornEdges=new Map();
+function sectorOf(i){return i<0?-1:i<4?0:i<7?1:i<10?2:3}
+function needsMotion(){return !reduceMotion&&!!state&&(state.edges.size>0||AQUA.won(state)||$("board").classList.contains("celebrate"))}
+function ensureLoop(){
+ if(raf||!needsMotion())return;
+ let prev=0;
+ const tick=now=>{
+  raf=requestAnimationFrame(tick);
+  if(!document.hidden){const dt=prev?Math.min(.05,(now-prev)/1000):0;prev=now;clock+=dt;draw()}
+  if(!needsMotion()){cancelAnimationFrame(raf);raf=0}
+ };
+ raf=requestAnimationFrame(tick);
+}
+try{const p=JSON.parse(localStorage.getItem(STORE));if(p&&p.completed&&typeof p.completed==="object"){for(let i=0;i<levels.length;i++){if(Number.isInteger(p.completed[i])&&p.completed[i]>=1&&p.completed[i]<=3)progress.completed[i]=p.completed[i]}progress.last=Number.isInteger(p.last)?p.last:0;progress.sound=p.sound===true}}catch{}
+function save(){try{localStorage.setItem(STORE,JSON.stringify(progress))}catch{}}
+function unlocked(i){return i===0||!!progress.completed[i-1]}
+function node(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
+function tone(freq=400){if(!progress.sound)return;try{audio??=new(window.AudioContext||window.webkitAudioContext)();audio.resume().catch(()=>{});const t=audio.currentTime,o=audio.createOscillator(),g=audio.createGain();o.type="sine";o.frequency.setValueAtTime(freq,t);g.gain.setValueAtTime(.055,t);g.gain.exponentialRampToValueAtTime(.001,t+.25);o.connect(g);g.connect(audio.destination);o.start();o.stop(t+.26)}catch{}}
+function message(text,error=false){$("message").textContent=text;$("message").classList.toggle("error",error)}
+function openDialog(d){try{if(typeof d.showModal==="function"){if(!d.open)d.showModal();return}}catch{}d.setAttribute("open","")}
+function closeDialog(d){try{if(typeof d.close==="function"){d.close();return}}catch{}d.removeAttribute("open")}
+function openSector(i){
+ if(reduceMotion)return;
+ const el=$("sector-banner"),n=sectorOf(i);
+ $("sector-kicker").textContent="СЕКТОР 0"+(n+1);
+ $("sector-title").textContent=SECTORS[n];
+ el.classList.remove("is-on");void el.offsetWidth;el.classList.add("is-on");
+}
+function load(i){
+ if(!levels[i]||!unlocked(i))return;
+ const prev=state?index:-1;
+ clearTimeout(winTimer);winTimer=0;
+ index=i;state=AQUA.create(levels[i]);selected=null;wasComplete=[];seenEdges=new Set();bornEdges=new Map();celebrateStart=0;
+ $("board").classList.remove("celebrate");
+ progress.last=i;save();if($("win").open)closeDialog($("win"));
+ $("nodes").replaceChildren();
+ state.level.stars.forEach((p,n)=>{const b=node("button","star");b.type="button";b.style.left=p.x/8+"%";b.style.top=p.y/5+"%";b.onclick=()=>choose(n);b.addEventListener("animationend",()=>b.classList.remove("awaken"));$("nodes").append(b)});
+ message("Выбери любую звезду, затем вторую.");
+ if(sectorOf(prev)!==sectorOf(i))openSector(i);
+ render();
+}
+function rating(){const extra=Math.max(0,state.moves-state.level.solution.length);return state.hints===0&&extra===0?3:state.hints<=1&&extra<=4?2:1}
+function choose(i){if(AQUA.won(state))return;if(selected===i){selected=null;message("Выбор отменён.");render();return}if(selected===null){selected=i;message("Выбрана звезда "+(i+1)+". Нажми на другую.");tone(390);render();return}const a=selected,r=AQUA.toggle(state,a,i);if(r.ok){selected=null;tone(r.removed?260:480);message(r.removed?"Нить удалена.":"Нить создана. Соединяй дальше.");render();checkWin()}else{message(r.error+" Выбери другую звезду.",true);render()}}
+function checkWin(){
+ if(!AQUA.won(state))return;
+ const stars=rating();progress.completed[index]=Math.max(progress.completed[index]||0,stars);save();selected=null;render();tone(790);
+ $("win-title").textContent=index===levels.length-1?"Вселенная снова сияет!":"Ты вернул свет!";
+ $("win-stars").textContent="★".repeat(stars)+"☆".repeat(3-stars);
+ $("win-stats").textContent=state.moves+" ходов · "+state.hints+" подсказок";
+ $("next").textContent=index===levels.length-1?"К карте вселенной":"Следующий уровень →";
+ $("board").classList.add("celebrate");celebrateStart=performance.now();ensureLoop();
+ clearTimeout(winTimer);
+ winTimer=setTimeout(()=>{if(state&&AQUA.won(state)&&!$("win").open)openDialog($("win"))},reduceMotion?0:880);
+}
+function noteEdges(){
+ for(const k of state.edges.keys())if(!seenEdges.has(k))bornEdges.set(k,clock);
+ for(const k of bornEdges.keys())if(!state.edges.has(k))bornEdges.delete(k);
+ seenEdges=new Set(state.edges.keys());
+}
+function strokeEdge(c,p,q,grow,phase){
+ const x=p.x+(q.x-p.x)*grow,y=p.y+(q.y-p.y)*grow,done=AQUA.won(state);
+ const pulse=done&&!reduceMotion?1+Math.sin(clock*2.2)*.28:1;
+ const g=c.createLinearGradient(p.x,p.y,q.x,q.y);g.addColorStop(0,"#c6b0ff");g.addColorStop(1,"#81f7e3");
+ c.beginPath();c.moveTo(p.x,p.y);c.lineTo(x,y);
+ c.strokeStyle="#8f9cfe33";c.lineWidth=12;c.stroke();
+ c.strokeStyle=g;c.lineWidth=4*pulse;c.shadowColor=done?"#e7fff8":"#8be8f0";c.shadowBlur=done&&!reduceMotion?14+Math.sin(clock*2)*5:11;c.stroke();c.shadowBlur=0;
+ if(reduceMotion||grow<.05)return;
+ const len=Math.hypot(q.x-p.x,q.y-p.y)||1;
+ c.save();c.shadowColor="#f4fffd";c.shadowBlur=12;c.lineCap="round";c.strokeStyle="rgba(255,255,255,.92)";c.lineWidth=2.3;
+ c.setLineDash([Math.max(12,len*.11),Math.max(24,len*.26)]);c.lineDashOffset=-((clock+phase)* (done?86:58));
+ c.beginPath();c.moveTo(p.x,p.y);c.lineTo(x,y);c.stroke();
+ if(done){c.strokeStyle="rgba(214,196,255,.72)";c.lineWidth=1.5;c.lineDashOffset=(clock+phase)*40;c.stroke()}
+ c.restore();
+ const along=((clock*(done?0.46:0.34)+phase)%1)*grow,ox=p.x+(q.x-p.x)*along,oy=p.y+(q.y-p.y)*along;
+ const orb=c.createRadialGradient(ox,oy,0,ox,oy,12);orb.addColorStop(0,"#ffffff");orb.addColorStop(.38,"#e4fffad4");orb.addColorStop(1,"#7ceee700");
+ c.fillStyle=orb;c.beginPath();c.arc(ox,oy,12,0,Math.PI*2);c.fill();
+}
+function drawBurst(c){
+ if(reduceMotion||!celebrateStart||!AQUA.won(state))return;
+ const age=(performance.now()-celebrateStart)/1000;if(age<0||age>2.3)return;
+ const stars=state.level.stars;let cx=0,cy=0;for(const p of stars){cx+=p.x;cy+=p.y}cx/=stars.length;cy/=stars.length;
+ const radius=28+age*175,alpha=Math.max(0,.55-age*.24);
+ c.save();c.strokeStyle=`rgba(198,255,246,${alpha})`;c.lineWidth=2;
+ for(let i=0;i<14;i++){const ang=age*1.15+i/14*Math.PI*2;c.beginPath();c.moveTo(cx+Math.cos(ang)*14,cy+Math.sin(ang)*14);c.lineTo(cx+Math.cos(ang)*radius,cy+Math.sin(ang)*radius);c.stroke()}
+ const glow=c.createRadialGradient(cx,cy,0,cx,cy,radius);glow.addColorStop(0,`rgba(236,255,252,${alpha*.85})`);glow.addColorStop(1,"rgba(236,255,252,0)");
+ c.fillStyle=glow;c.beginPath();c.arc(cx,cy,radius,0,Math.PI*2);c.fill();c.restore();
+}
+function draw(){
+ if(!state)return;const canvas=$("space"),rect=canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);if(!rect.width||!rect.height)return;
+ const w=Math.round(rect.width*dpr),h=Math.round(rect.height*dpr);if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}const c=canvas.getContext("2d");c.setTransform(canvas.width/800,0,0,canvas.height/500,0,0);
+ c.fillStyle="#080b20";c.fillRect(0,0,800,500);
+ const nebula=(x,y,r,a,b)=>{const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,a);g.addColorStop(.45,b);g.addColorStop(1,"rgba(8,11,32,0)");c.fillStyle=g;c.fillRect(0,0,800,500)};
+ nebula(140,90,410,"#51417f9c","#302a5a65");nebula(660,420,450,"#285d7399","#1a3b5c65");nebula(600,70,260,"#482b6b85","#2e254c45");
+ let seed=911+index*31;const rand=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
+ for(let i=0;i<235;i++){const x=rand()*800,y=rand()*500,r=.35+rand()*1.6;c.fillStyle=i%5===0?"#b1d4ff":"#e2dfff";c.globalAlpha=.12+rand()*.68;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill()}c.globalAlpha=1;
+ c.strokeStyle="#929ad61b";c.lineWidth=1;for(let i=0;i<4;i++){c.beginPath();c.ellipse(400,250,160+i*65,72+i*42,-.3,0,Math.PI*2);c.stroke()}
+ for(const h of state.level.holes){const g=c.createRadialGradient(h.x,h.y,h.r*.28,h.x,h.y,h.r+16);g.addColorStop(0,"#03040c");g.addColorStop(.58,"#040612");g.addColorStop(.79,"#633c91");g.addColorStop(.87,"#b299ef");g.addColorStop(1,"#58378500");c.fillStyle=g;c.beginPath();c.arc(h.x,h.y,h.r+16,0,Math.PI*2);c.fill();c.strokeStyle="#d4c5ff44";c.setLineDash([6,6]);c.beginPath();c.arc(h.x,h.y,h.r+5,0,Math.PI*2);c.stroke();c.setLineDash([])}
+ noteEdges();c.lineCap="round";
+ for(const [a,b] of state.edges.values()){const p=state.level.stars[a],q=state.level.stars[b],k=AQUA.key(a,b);const grow=reduceMotion?1:Math.max(0,Math.min(1,(clock-(bornEdges.get(k)??clock))/.42));strokeEdge(c,p,q,grow,(a*17+b*13)%100/100)}
+ drawBurst(c);
+ if(selected!==null&&state.level.range){const p=state.level.stars[selected];c.strokeStyle="#a9f4fa70";c.setLineDash([8,7]);c.lineWidth=2;c.beginPath();c.arc(p.x,p.y,state.level.range,0,Math.PI*2);c.stroke();c.setLineDash([])}
+ ensureLoop();
+}
+function render(){
+ const l=state.level,done=AQUA.won(state),need=l.solution.length;
+ $("chapter").textContent=index<4?"СЕКТОР 01 · ПРОБУЖДЕНИЕ":index<7?"СЕКТОР 02 · ВОЛНЫ СВЕТА":index<10?"СЕКТОР 03 · БЕЗДНА":"СЕКТОР 04 · НОВАЯ ВСЕЛЕННАЯ";
+ $("title").textContent=l.name;$("number").textContent=String(index+1).padStart(2,"0");$("total").textContent="/ "+levels.length;
+ $("task").textContent=l.range?"Сигнал ограничен: при выборе звезды круг показывает дальность. Соедини все звёзды в одну сеть."+ (l.holes.length?" Обходи чёрные дыры.":""):l.holes.length?"Обходи чёрные дыры. Нити не пересекаются. Восстанови все звёзды и свяжи их в одну сеть.":"Число на звезде показывает, сколько нитей ей ещё нужно. Все звёзды должны стать частью одной сети.";
+ $("status").textContent=done?"Созвездие восстановлено":state.edges.size?"Передача энергии":"Ожидается первая нить";$("count").textContent=state.edges.size+" / "+need+" нитей";$("board").classList.toggle("finished",done);
+ [...$("nodes").children].forEach((b,i)=>{const n=l.stars[i].need-AQUA.degree(state,i),complete=n===0;b.classList.toggle("complete",complete);b.classList.toggle("selected",selected===i);if(complete&&!wasComplete[i]&&!reduceMotion){b.classList.remove("awaken");void b.offsetWidth;b.classList.add("awaken")}if(!complete)b.classList.remove("awaken");wasComplete[i]=complete;b.textContent=n===0?"✓":n;b.setAttribute("aria-label","Звезда "+(i+1)+", осталось нитей: "+n);b.setAttribute("aria-pressed",selected===i);b.disabled=done});
+ const pct=Math.round(state.edges.size/need*100);$("percent").textContent=pct+"%";$("fill").style.width=pct+"%";document.querySelector(".progress-track").setAttribute("aria-valuenow",pct);
+ $("cancel").disabled=selected===null;$("undo").disabled=!state.history.length||done;$("hint").disabled=done;$("moves").textContent=state.moves;$("hints").textContent=state.hints;$("rating").textContent="★".repeat(rating())+"☆".repeat(3-rating());$("sound").setAttribute("aria-pressed",progress.sound);$("sound").setAttribute("aria-label",progress.sound?"Выключить звук":"Включить звук");$("sound").querySelector("span").textContent=progress.sound?"Вкл.":"Звук";
+ const completed=levels.filter((_,i)=>progress.completed[i]).length,totalStars=Object.values(progress.completed).reduce((s,v)=>s+v,0);$("completed").textContent=completed+" / "+levels.length;$("galaxy-fill").style.width=completed/levels.length*100+"%";$("all-stars").textContent=totalStars+" / "+levels.length*3+" ★";
+ const grid=$("levels");grid.replaceChildren();levels.forEach((l,i)=>{const b=node("button",i===index?"current":"",String(i+1).padStart(2,"0"));b.disabled=!unlocked(i);b.setAttribute("aria-label","Уровень "+(i+1)+": "+l.name+(b.disabled?", закрыт":""));if(i===index)b.setAttribute("aria-current","step");b.append(node("small","",progress.completed[i]?"★".repeat(progress.completed[i]):b.disabled?"🔒":"·"));b.onclick=()=>load(i);grid.append(b)});
+ draw();
+ if(!done&&state.edges.size===need)message("Все нити использованы, но сеть разорвана. Удали лишнюю связь и соедини части.",true)
+}
+$("cancel").onclick=()=>{selected=null;message("Выбор отменён.");render()};
+$("undo").onclick=()=>{if(AQUA.undo(state)){selected=null;message("Последний ход отменён.");render()}};
+$("restart").onclick=()=>load(index);
+$("hint").onclick=()=>{selected=null;const r=AQUA.hint(state);message(r.ok?(r.removed?"Подсказка: убрана лишняя нить.":"Подсказка: добавлена нужная нить."):r.error,!r.ok);render();checkWin()};
+$("sound").onclick=()=>{progress.sound=!progress.sound;save();tone(480);render()};
+$("help").onclick=()=>openDialog($("rules"));document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>closeDialog($("rules")));
+$("again").onclick=()=>load(index);$("next").onclick=()=>{if(index<levels.length-1)load(index+1);else{closeDialog($("win"));$("levels").scrollIntoView({block:"nearest"})}};$("win").addEventListener("cancel",e=>e.preventDefault());
+document.addEventListener("keydown",e=>{if($("rules").open||$("win").open)return;if(e.code==="Escape"&&selected!==null){selected=null;message("Выбор отменён.");render()}if((e.ctrlKey||e.metaKey)&&e.code==="KeyZ"&&!AQUA.won(state)){e.preventDefault();$("undo").click()}});
+window.addEventListener("resize",draw);if(typeof ResizeObserver!=="undefined")new ResizeObserver(draw).observe($("board"));
+const onMotion=()=>{reduceMotion=!!motion.matches;if(reduceMotion){if(raf)cancelAnimationFrame(raf);raf=0;$("sector-banner").classList.remove("is-on")}else ensureLoop();draw()};
+if(motion.addEventListener)motion.addEventListener("change",onMotion);else if(motion.addListener)motion.addListener(onMotion);
+document.addEventListener("visibilitychange",()=>{if(document.hidden){if(raf)cancelAnimationFrame(raf);raf=0}else ensureLoop()});
+$("sector-banner").addEventListener("animationend",e=>{if(e.animationName==="sector-in")e.currentTarget.classList.remove("is-on")});
+load(levels[progress.last]&&unlocked(progress.last)?progress.last:0);
+</script>
+</body></html>
